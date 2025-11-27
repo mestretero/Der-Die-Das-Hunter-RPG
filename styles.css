@@ -1,0 +1,652 @@
+/* =========================================
+   1. TEMEL HUD STİLİ (260px GÜNCEL)
+   ========================================= */
+#hunter-hud {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 280px; /* GENİŞLİK 260px OLARAK AYARLANDI */
+  background: #1e293b;
+  color: white;
+  padding: 15px; /* Padding biraz kısıldı */
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  z-index: 999999;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  border: 1px solid #334155;
+  font-size: 14px; /* Font 14px ideal */
+  transition: all 0.3s ease;
+  box-sizing: border-box !important;
+}
+
+.hud-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px; /* Satır aralığı dengelendi */
+  align-items: center;
+  line-height: 1.3;
+}
+
+/* Barlar */
+.bar-container {
+  width: 100%;
+  background: #334155;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+}
+#hp-bar { height: 100%; background: #ef4444; width: 100%; transition: width 0.3s; }
+#xp-bar { height: 100%; background: #3b82f6; width: 0%; transition: width 0.3s; }
+
+/* =========================================
+   2. "KILIÇ" BUTONU
+   ========================================= */
+.hunter-target {
+  display: inline-flex !important;
+  align-items: center !important;
+  background-color: #fbbf24 !important;
+  color: #000000 !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  cursor: pointer !important;
+  position: relative !important;
+  z-index: 100 !important;
+  pointer-events: auto !important;
+  user-select: none !important;
+  font-weight: 800 !important;
+  font-size: inherit !important;
+  border-bottom: 2px solid #b45309 !important;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2) !important;
+  margin: 0 2px !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+
+.hunter-target:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3) !important;
+  background-color: #f59e0b !important;
+}
+
+/* =========================================
+   3. ÇEKMECELER (MARKET & ALBÜM) - GÜNCELLENDİ
+   ========================================= */
+#shop-drawer, #album-drawer {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  background: inherit;
+  border: inherit;
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  padding: 10px;
+  box-sizing: border-box;
+  display: none;
+  margin-bottom: 0;
+  box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+  z-index: 20;
+  
+  /* KAYDIRMA ÇUBUĞU AYARLARI (HER İKİSİ İÇİN) */
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* --- MARKET BOYUTU KISITLANDI --- */
+#shop-drawer {
+  max-height: 400px; /* Market artık çok uzamaz */
+}
+
+/* --- ALBÜM BOYUTU --- */
+#album-drawer {
+  height: 400px; /* Albüm sabit yükseklik */
+}
+
+/* Scrollbar Tasarımı (İnce ve Şık) */
+#shop-drawer::-webkit-scrollbar, #album-drawer::-webkit-scrollbar { width: 5px; }
+#shop-drawer::-webkit-scrollbar-track, #album-drawer::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); border-radius: 3px; }
+#shop-drawer::-webkit-scrollbar-thumb, #album-drawer::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
+#shop-drawer::-webkit-scrollbar-thumb:hover, #album-drawer::-webkit-scrollbar-thumb:hover { background: #fbbf24; }
+
+.shop-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 12px;
+}
+
+/* Butonlar */
+.shop-btn, #btn-toggle-shop, #btn-toggle-album {
+  background: #16a34a; color: white; border: none; padding: 4px 8px;
+  border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold;
+}
+.shop-btn:hover { filter: brightness(1.1); }
+.shop-btn.equip { background: #2563eb; }
+.shop-btn.equip:hover { background: #1d4ed8; }
+.shop-btn.active { background: #64748b; cursor: default; }
+
+#btn-toggle-shop, #btn-toggle-album {
+  background: rgba(255,255,255,0.1); 
+  border: 1px solid rgba(255,255,255,0.2);
+  margin-left: 3px;
+}
+
+/* =========================================
+   4. TEMA: ORTA ÇAĞ
+   ========================================= */
+#hunter-hud.theme_medieval {
+  background: #271c19 !important;
+  border: 3px solid #d4af37 !important;
+  font-family: 'Georgia', serif !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+#hunter-hud.theme_medieval .hud-title { color: #d4af37 !important; text-shadow: 1px 1px 0 #000; }
+#hunter-hud.theme_medieval .bar-container { background: #000 !important; border: 1px solid #5c3a21; }
+#hunter-hud.theme_medieval #shop-drawer,
+#hunter-hud.theme_medieval #album-drawer { background: #2e1a0f !important; }
+#hunter-hud.theme_medieval span { color: #fcd34d !important; }
+
+#hunter-hud.theme_medieval .shop-btn, 
+#hunter-hud.theme_medieval #btn-toggle-shop, 
+#hunter-hud.theme_medieval #btn-toggle-album {
+  background: #d4af37 !important; color: #000 !important; border: 1px solid #5c3a21 !important;
+}
+
+/* =========================================
+   5. TEMA: CYBERPUNK, UZAY, ZOMBİ
+   ========================================= */
+
+/* CYBERPUNK */
+#hunter-hud.theme_cyberpunk {
+  background: #000 !important;
+  border: 1px solid #00ff41 !important;
+  font-family: 'Courier New', monospace !important;
+  box-shadow: 0 0 15px #00ff41, inset 0 0 10px #003300 !important;
+  color: #00ff41 !important;
+}
+#hunter-hud.theme_cyberpunk .hud-title { color: #fff !important; text-shadow: 0 0 5px #00ff41 !important; }
+#hunter-hud.theme_cyberpunk .bar-container { background: #111 !important; border: 1px solid #00ff41; }
+#hunter-hud.theme_cyberpunk #hp-bar { background: #ff0055 !important; box-shadow: 0 0 10px #ff0055; }
+#hunter-hud.theme_cyberpunk #xp-bar { background: #00e5ff !important; box-shadow: 0 0 10px #00e5ff; }
+#hunter-hud.theme_cyberpunk #shop-drawer,
+#hunter-hud.theme_cyberpunk #album-drawer { background: #050505 !important; border-top: 1px solid #00ff41; }
+#hunter-hud.theme_cyberpunk .shop-btn { border-radius: 0 !important; } 
+#hunter-hud.theme_cyberpunk span { text-shadow: none !important; font-weight: bold !important; }
+
+#hunter-hud.theme_cyberpunk .shop-btn,
+#hunter-hud.theme_cyberpunk #btn-toggle-shop,
+#hunter-hud.theme_cyberpunk #btn-toggle-album {
+  background: #000 !important; color: #00ff41 !important; border: 1px solid #00ff41 !important; border-radius: 0 !important;
+}
+#hunter-hud.theme_cyberpunk .shop-btn:hover { background: #00ff41 !important; color: #000 !important; }
+
+/* UZAY */
+#hunter-hud.theme_space {
+  background: #0b1021 !important;
+  border: 2px solid #3b82f6 !important;
+  font-family: 'Verdana', sans-serif !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.9) !important;
+  color: #e0e7ff !important;
+}
+#hunter-hud.theme_space .hud-title { color: #60a5fa !important; text-shadow: 0 0 10px #3b82f6; letter-spacing: 1px; }
+#hunter-hud.theme_space .bar-container { background: rgba(255,255,255,0.1) !important; }
+#hunter-hud.theme_space #hp-bar { background: linear-gradient(90deg, #ff416c, #ff4b2b) !important; }
+#hunter-hud.theme_space #xp-bar { background: linear-gradient(90deg, #00b09b, #96c93d) !important; }
+#hunter-hud.theme_space #shop-drawer,
+#hunter-hud.theme_space #album-drawer { background: #203a43 !important; }
+#hunter-hud.theme_space span { color: #e2e8f0 !important; }
+
+#hunter-hud.theme_space .shop-btn,
+#hunter-hud.theme_space #btn-toggle-shop,
+#hunter-hud.theme_space #btn-toggle-album {
+  background: #3b82f6 !important; border: none !important;
+}
+
+/* ZOMBİ */
+#hunter-hud.theme_zombie {
+  background: #1a1a1a !important;
+  border: 4px solid #4a5d23 !important;
+  font-family: 'Impact', sans-serif !important;
+  color: #c0c0c0 !important;
+}
+#hunter-hud.theme_zombie .hud-title { color: #76c442 !important; text-shadow: 2px 2px 0px #000; letter-spacing: 2px; text-transform: uppercase; }
+#hunter-hud.theme_zombie .bar-container { background: #1a1a1a !important; border-radius: 0 !important; }
+#hunter-hud.theme_zombie #hp-bar { background: #8b0000 !important; }
+#hunter-hud.theme_zombie #xp-bar { background: #556b2f !important; }
+#hunter-hud.theme_zombie #shop-drawer,
+#hunter-hud.theme_zombie #album-drawer { background: #222 !important; border-top: 3px dashed #556b2f; }
+
+#hunter-hud.theme_zombie .shop-btn,
+#hunter-hud.theme_zombie #btn-toggle-shop,
+#hunter-hud.theme_zombie #btn-toggle-album {
+  font-family: 'Arial', sans-serif !important; font-weight: bold;
+  background: #8b0000 !important; border: 1px solid #556b2f !important;
+}
+
+/* =========================================
+   6. TEMA: ÖZEL KOLEKSİYON
+   ========================================= */
+
+/* ŞEHİR EFSANESİ */
+#hunter-hud.theme_gta {
+  background: linear-gradient(135deg, #2e022d, #0f0c29) !important;
+  border: 2px solid #ff00de !important;
+  border-radius: 10px !important;
+  font-family: 'Verdana', sans-serif !important;
+  box-shadow: 0 0 15px #ff00de, inset 0 0 20px rgba(0, 255, 255, 0.2) !important;
+}
+#hunter-hud.theme_gta .hud-title { color: #00ffff !important; font-style: italic; text-shadow: 2px 2px 0 #ff00de; letter-spacing: 1px; }
+#hunter-hud.theme_gta .bar-container { background: rgba(0,0,0,0.5) !important; border: 1px solid #00ffff; height: 8px !important; }
+#hunter-hud.theme_gta #hp-bar { background: linear-gradient(90deg, #ff00de, #ff66e9) !important; }
+#hunter-hud.theme_gta #xp-bar { background: linear-gradient(90deg, #00ffff, #66ffff) !important; }
+#hunter-hud.theme_gta span { color: #fff !important; text-shadow: 1px 1px 0 #000; }
+#hunter-hud.theme_gta #hud-gold { color: #85bb65 !important; }
+#hunter-hud.theme_gta #shop-drawer,
+#hunter-hud.theme_gta #album-drawer { background: #2e022d !important; border-top: 2px solid #ff00de; }
+
+#hunter-hud.theme_gta .shop-btn,
+#hunter-hud.theme_gta #btn-toggle-shop,
+#hunter-hud.theme_gta #btn-toggle-album {
+  background: #ff00de !important; color: #fff !important; border: none !important;
+}
+
+/* KUZEYİN ÖFKESİ */
+#hunter-hud.theme_gow {
+  background: #1f2937 !important;
+  border: 3px solid #9ca3af !important;
+  border-top: 3px solid #dc2626 !important;
+  font-family: 'Georgia', serif !important;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.8) !important;
+}
+#hunter-hud.theme_gow .hud-title { color: #dc2626 !important; text-transform: uppercase; letter-spacing: 3px; font-weight: 900; border-bottom: 1px solid #4b5563; }
+#hunter-hud.theme_gow .bar-container { background: #111 !important; border-radius: 0; border: 1px solid #4b5563; }
+#hunter-hud.theme_gow #hp-bar { background: #991b1b !important; }
+#hunter-hud.theme_gow #xp-bar { background: #3b82f6 !important; }
+#hunter-hud.theme_gow span { color: #e5e7eb !important; }
+#hunter-hud.theme_gow #shop-drawer,
+#hunter-hud.theme_gow #album-drawer { background: #222 !important; border-top: 3px solid #b91c1c; }
+
+#hunter-hud.theme_gow .shop-btn,
+#hunter-hud.theme_gow #btn-toggle-shop,
+#hunter-hud.theme_gow #btn-toggle-album {
+  background: #374151 !important; color: #dc2626 !important; border: 1px solid #9ca3af !important;
+}
+
+/* KADİM KRALLIK */
+#hunter-hud.theme_elden {
+  background: #1c1917 !important;
+  border: 1px solid #d4af37 !important;
+  outline: 1px solid #78350f !important;
+  border-radius: 4px !important;
+  font-family: 'Times New Roman', serif !important;
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.15) !important;
+}
+#hunter-hud.theme_elden .hud-title { color: #fcd34d !important; font-weight: normal; text-shadow: 0 0 10px rgba(252, 211, 77, 0.5); text-align: center; }
+#hunter-hud.theme_elden .bar-container { height: 4px !important; background: #444 !important; margin-bottom: 15px; }
+#hunter-hud.theme_elden #hp-bar { background: #b91c1c !important; }
+#hunter-hud.theme_elden #xp-bar { background: #059669 !important; }
+#hunter-hud.theme_elden #hud-gold { color: #f59e0b !important; font-weight: normal !important; }
+#hunter-hud.theme_elden span { color: #d4d4d8 !important; }
+#hunter-hud.theme_elden #shop-drawer,
+#hunter-hud.theme_elden #album-drawer { background: #1c1917 !important; border-top: 1px solid #d4af37; }
+
+#hunter-hud.theme_elden .shop-btn,
+#hunter-hud.theme_elden #btn-toggle-shop,
+#hunter-hud.theme_elden #btn-toggle-album {
+  background: #451a03 !important; color: #fcd34d !important; border: 1px solid #d4af37 !important;
+}
+
+/* =========================================
+   7. DİĞER ELEMENTLER
+   ========================================= */
+.album-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; margin-top: 10px; }
+.word-card { padding: 5px; border-radius: 4px; text-align: center; font-size: 11px; border: 1px solid #333; position: relative; overflow: hidden; }
+.word-card.locked { background: rgba(0,0,0,0.3); color: #475569; border-style: dashed; }
+.word-card.unlocked { background: #064e3b; color: #fff; border: 1px solid #34d399; }
+.album-progress { background: rgba(255,255,255,0.1); height: 4px; width: 100%; border-radius: 2px; margin-top: 5px; overflow: hidden; }
+.album-progress-bar { background: #fbbf24; height: 100%; width: 0%; transition: width 0.5s; }
+.inventory-header { font-size: 10px; font-weight: bold; color: #94a3b8; margin-top: 10px; margin-bottom: 5px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 2px; text-transform: uppercase; letter-spacing: 1px; }
+
+/* Nemesis */
+.hunter-target.nemesis { background-color: #7f1d1d !important; color: #fff !important; border-bottom: 2px solid #ff0000 !important; border: 1px solid #ef4444 !important; box-shadow: 0 0 10px rgba(255, 0, 0, 0.6) !important; animation: shake 2s infinite; z-index: 101 !important; }
+.hunter-target.nemesis:hover { background-color: #991b1b !important; transform: scale(1.1) !important; box-shadow: 0 0 20px rgba(255, 0, 0, 0.9) !important; cursor: crosshair !important; }
+@keyframes shake { 0% { transform: translate(0, 0); } 2% { transform: translate(-1px, 0); } 4% { transform: translate(1px, 0); } 6% { transform: translate(-1px, 0); } 8% { transform: translate(1px, 0); } 10% { transform: translate(0, 0); } 100% { transform: translate(0, 0); } }
+
+/* Boss */
+/* =========================================
+   9. BOSS SAVAŞI ARAYÜZÜ (YENİ & KOMPAKT)
+   ========================================= */
+
+#boss-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); z-index: 2147483646; display: flex; justify-content: center; align-items: center; backdrop-filter: blur(8px); animation: fadeIn 0.5s ease; }
+#boss-card { background: linear-gradient(145deg, #1a0505, #2b0a0a); border: 2px solid #ef4444; width: 450px; padding: 40px; border-radius: 24px; text-align: center; color: white; box-shadow: 0 0 60px rgba(239, 68, 68, 0.4), inset 0 0 20px rgba(0,0,0,0.8); font-family: 'Segoe UI', sans-serif; position: relative; overflow: hidden; }
+.boss-avatar { font-size: 100px; margin-bottom: 10px; display: inline-block; filter: drop-shadow(0 0 20px rgba(239, 68, 68, 0.6)); animation: floatBoss 3s ease-in-out infinite; }
+#boss-card h2 { font-size: 32px; margin: 0 0 5px 0; text-transform: uppercase; letter-spacing: 2px; color: #fca5a5; text-shadow: 0 0 10px #b91c1c; }
+#boss-card p { color: #9ca3af; font-size: 14px; margin-top: 0; margin-bottom: 25px; }
+.boss-health-container { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 50px; width: fit-content; margin-left: auto; margin-right: auto; }
+.boss-heart { width: 25px; height: 25px; background: #ef4444; border-radius: 50%; box-shadow: 0 0 15px #ef4444; transition: all 0.3s; }
+.boss-heart.lost { background: #333; box-shadow: none; transform: scale(0.8); }
+.boss-question { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 12px; margin: 20px 0 30px 0; }
+.boss-word-de { font-size: 36px; font-weight: 800; display: block; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.5); margin-bottom: 5px; }
+.boss-word-tr { font-size: 18px; color: #fbbf24; font-weight: normal; font-style: italic; }
+.boss-btn-group { display: flex; gap: 15px; justify-content: center; }
+.boss-opt-btn { padding: 12px 25px !important; font-size: 16px !important; border-radius: 8px !important; border: 2px solid rgba(255,255,255,0.2) !important; background: rgba(255,255,255,0.05) !important; color: white !important; cursor: pointer; transition: all 0.2s; font-weight: bold; flex: 1; }
+.boss-opt-btn:hover { background: #fbbf24 !important; color: #000 !important; border-color: #fbbf24 !important; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(251, 191, 36, 0.3); }
+
+@keyframes floatBoss { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes shake-boss { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-15px); } 75% { transform: translateX(15px); } }
+.shake-anim { animation: shake-boss 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+
+/* =========================================
+   10. COMBO VE RAGE MODU
+   ========================================= */
+#combo-badge { position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%); background: #ef4444; color: white; font-weight: bold; padding: 6px 12px; border-radius: 20px; border: 2px solid white; box-shadow: 0 0 10px #ef4444; font-size: 15px; z-index: 50; display: none; white-space: nowrap; }
+.hunter-target.rage-mode { background-color: #3b82f6 !important; color: white !important; box-shadow: 0 0 15px #3b82f6, 0 0 30px #2563eb !important; border: 1px solid #fff !important; animation: pulse-rage 0.5s infinite alternate !important; }
+#hunter-hud.rage-active { border: 3px solid #3b82f6 !important; box-shadow: 0 0 20px #3b82f6, inset 0 0 20px #000 !important; }
+@keyframes pulse-rage { from { transform: scale(1); box-shadow: 0 0 10px #3b82f6; } to { transform: scale(1.1); box-shadow: 0 0 25px #3b82f6, 0 0 5px #fff; } }
+
+/* Info (Rehber) */
+#info-drawer { position: absolute; right: 100%; bottom: 0; margin-right: 50px; width: 240px; background: #0f172a; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px; padding: 20px; display: none; font-size: 12px; line-height: 1.5; box-shadow: -5px 5px 20px rgba(0,0,0,0.5); z-index: 999; max-height: 450px; overflow-y: auto; }
+.info-title { color: #fbbf24; font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 3px; margin-top: 12px; margin-bottom: 5px; text-transform: uppercase; font-size: 11px; }
+.info-header { text-align: center; font-weight: bold; font-size: 16px; margin-bottom: 12px; color: #fff; }
+
+/* =========================================
+   13. UYKU MODU (GÜNCELLENDİ)
+   ========================================= */
+
+/* 1. HUD KÜÇÜLDÜĞÜNDE (Kalkan Modu) */
+#hunter-hud.hud-minimized {
+  width: 60px !important; /* Biraz daha büyük, tıklaması kolay */
+  height: 60px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: #1e293b !important; /* Koyu Arka Plan */
+  border: 3px solid #fbbf24 !important; /* Altın Çerçeve */
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.5) !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55) !important;
+}
+
+/* Küçülünce içindekileri gizle */
+#hunter-hud.hud-minimized > * { display: none !important; }
+
+/* Küçülünce çıkan ikon */
+#hunter-hud.hud-minimized::after {
+  content: "🛡️";
+  font-size: 30px;
+  display: block !important;
+  animation: pulse-minimized 2s infinite;
+}
+
+/* 2. SAYFAYI TEMİZLEME */
+body.game-paused .hunter-target { display: none !important; }
+
+.hud-title {
+  margin-left: 0; /* Eski değerine döndü */
+}
+
+@keyframes pulse-minimized {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* =========================================
+   14. UYKU MODU - TEMA ENTEGRASYONU (YENİ)
+   ========================================= */
+
+/* Varsayılan (Çaylak / Medieval) */
+#hunter-hud.hud-minimized {
+  background: #fbbf24 !important;
+  border-color: #fff !important;
+  box-shadow: 0 0 15px #fbbf24 !important;
+}
+
+/* CYBERPUNK: Neon Yeşil ve Siyah */
+#hunter-hud.theme_cyberpunk.hud-minimized {
+  background: #000 !important;
+  border-color: #00ff41 !important;
+  box-shadow: 0 0 20px #00ff41, inset 0 0 10px #00ff41 !important;
+  color: #00ff41 !important;
+}
+#hunter-hud.theme_cyberpunk.hud-minimized::after {
+  content: "🤖" !important; /* İkon değişti */
+  text-shadow: 0 0 10px #00ff41;
+}
+
+/* UZAY: Kozmik Mavi */
+#hunter-hud.theme_space.hud-minimized {
+  background: #0b1021 !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 20px #3b82f6 !important;
+}
+#hunter-hud.theme_space.hud-minimized::after {
+  content: "🪐" !important; /* Gezegen */
+}
+
+/* ZOMBİ: Kanlı ve Kirli */
+#hunter-hud.theme_zombie.hud-minimized {
+  background: #1a1a1a !important;
+  border-color: #8b0000 !important;
+  box-shadow: 0 0 15px #556b2f !important;
+}
+#hunter-hud.theme_zombie.hud-minimized::after {
+  content: "🧟" !important; /* Zombi */
+}
+
+/* GTA (ŞEHİR EFSANESİ): Neon Pembe */
+#hunter-hud.theme_gta.hud-minimized {
+  background: #2e022d !important;
+  border-color: #ff00de !important;
+  box-shadow: 0 0 20px #ff00de !important;
+}
+#hunter-hud.theme_gta.hud-minimized::after {
+  content: "🔫" !important; /* Silah veya Araba */
+}
+
+/* GOW (KUZEYİN ÖFKESİ): Buz ve Kan */
+#hunter-hud.theme_gow.hud-minimized {
+  background: #1f2937 !important;
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 15px #dc2626 !important;
+}
+#hunter-hud.theme_gow.hud-minimized::after {
+  content: "🪓" !important; /* Balta */
+}
+
+/* ELDEN (KADİM KRALLIK): Altın Parıltı */
+#hunter-hud.theme_elden.hud-minimized {
+  background: #1c1917 !important;
+  border-color: #d4af37 !important;
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.6) !important;
+}
+#hunter-hud.theme_elden.hud-minimized::after {
+  content: "💍" !important; /* Yüzük */
+}
+
+/* =========================================
+   15. YAN BUTON KONTROL GRUBU (DÜZENLENDİ)
+   ========================================= */
+
+/* Tüm Yan Butonlar İçin Ortak Stil */
+/* Tüm Yan Butonlar İçin Ortak Stil (global CSS'ten izole) */
+#btn-minimize,
+#btn-info-toggle,
+#btn-sound-toggle,
+#btn-lang-toggle {
+  /* Önce diğer stilleri sıfırla */
+  all: unset;
+
+  /* Kendi stilimiz */
+  position: absolute;
+  left: -35px;              /* Hepsi aynı hizada */
+  width: 28px !important;   /* Sabit boyut */
+  height: 28px !important;
+  padding: 0 !important;    /* Global button paddinglerini iptal et */
+  box-sizing: border-box !important;
+
+  border-radius: 50% !important;
+  cursor: pointer;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: sans-serif;
+  box-shadow: -2px 2px 5px rgba(0,0,0,0.3);
+  z-index: 998;
+  transition: transform 0.2s, background 0.2s;
+  font-size: 12px;
+}
+
+/* Üstten Alta Sıralama (HUD Boyunu Aşmaz) */
+#btn-minimize {
+  bottom: 115px; /* En üst */
+  background: #ef4444; color: white; border: 1px solid #b91c1c;
+}
+#btn-lang-toggle {
+  bottom: 80px; 
+  background: #fff; color: #333; border: 1px solid #999;
+}
+#btn-sound-toggle {
+  bottom: 45px; 
+  background: #3b82f6; color: white; border: 1px solid #2563eb;
+}
+#btn-info-toggle {
+  bottom: 10px; /* En alt */
+  background: #334155; color: #fbbf24; border: 1px solid #475569;
+}
+
+/* Hover Efektleri */
+#btn-minimize:hover, #btn-lang-toggle:hover, #btn-sound-toggle:hover, #btn-info-toggle:hover {
+  transform: scale(1.1);
+  filter: brightness(1.2);
+}
+
+/* Ses Kapalı Durumu */
+#btn-sound-toggle.muted {
+  background: #475569; border-color: #334155; color: #94a3b8;
+}
+
+/* =========================================
+   17. BAĞIŞ (DONATION) STİLİ
+   ========================================= */
+
+.donate-section {
+  margin-top: 20px;              /* Üstteki yazılardan uzaklaşsın */
+  padding-top: 15px;             /* İç boşluk */
+  border-top: 1px solid rgba(255, 255, 255, 0.15); /* Ayırıcı ince çizgi */
+  text-align: center;            /* Ortala */
+}
+
+.donate-section a {
+  color: #fbbf24;                /* Altın Sarısı Link */
+  text-decoration: none;         /* Alt çizgiyi kaldır */
+  font-weight: bold;
+  font-size: 12px;
+  display: inline-block;
+  padding: 8px 12px;
+  border: 1px solid #fbbf24;     /* Çerçeve ekle */
+  border-radius: 20px;           /* Yuvarlak kenarlar */
+  transition: all 0.3s ease;
+  background: rgba(251, 191, 36, 0.1);
+}
+
+.donate-section a:hover {
+  background: #fbbf24;           /* Üzerine gelince arka plan dolsun */
+  color: #000;                   /* Yazı siyah olsun */
+  box-shadow: 0 0 10px #fbbf24;  /* Parlama efekti */
+  transform: translateY(-2px);   /* Hafif yukarı zıplasın */
+}
+
+
+/* =========================================
+   XX. TEMALI UYARI POP-UP'I
+   ========================================= */
+
+#hunter-alert-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* Yarı saydam arka plan */
+  z-index: 2147483647; /* En üst katman */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#hunter-alert-popup {
+  width: 300px;
+  background: #1e293b; /* Varsayılan HUD Arka Planı */
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  border: 1px solid #334155;
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+#hunter-alert-popup button {
+  background: #fbbf24;
+  color: #000;
+  border: none;
+  padding: 8px 15px;
+  margin-top: 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+#hunter-alert-popup button:hover {
+  background: #f59e0b;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* --- TEMA UYARLAMALARI --- */
+
+/* CYBERPUNK */
+#hunter-hud.theme_cyberpunk ~ #hunter-alert-overlay #hunter-alert-popup {
+  background: #050505;
+  border: 1px solid #00ff41;
+  color: #00ff41;
+  box-shadow: 0 0 25px #00ff41;
+}
+#hunter-hud.theme_cyberpunk ~ #hunter-alert-overlay #hunter-alert-popup button {
+  background: #00ff41;
+  color: #000;
+  border-radius: 0;
+}
+
+/* MEDIEVAL */
+#hunter-hud.theme_medieval ~ #hunter-alert-overlay #hunter-alert-popup {
+  background: #271c19;
+  border: 3px solid #d4af37;
+  color: #fcd34d;
+  font-family: 'Georgia', serif;
+}
+#hunter-hud.theme_medieval ~ #hunter-alert-overlay #hunter-alert-popup button {
+  background: #d4af37;
+  color: #000;
+}
+
+/* GOW */
+#hunter-hud.theme_gow ~ #hunter-alert-overlay #hunter-alert-popup {
+  background: #1f2937;
+  border: 3px solid #dc2626;
+  color: #e5e7eb;
+}
+#hunter-hud.theme_gow ~ #hunter-alert-overlay #hunter-alert-popup button {
+  background: #dc2626;
+  color: white;
+}
